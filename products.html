@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товары - Ёлки-иголки</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Ёлки-иголки <img src="images/шапка.png"
+         alt="home icon" style="width: 24px; height: 24px;" /></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Товары</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Контакты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="form.html">Заказать</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <h1 class="text-center mb-4">Каталог игрушек</h1>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                    <span class="me-3">Сортировка:</span>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-danger active" id="sortDefault">
+                            По умолчанию
+                        </button>
+                        <button type="button" class="btn btn-outline-danger" id="sortPriceAsc">
+                            Цена ↑
+                        </button>
+                        <button type="button" class="btn btn-outline-danger" id="sortPriceDesc">
+                            Цена ↓
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                <div class="text-muted">
+                    Показано: <span id="productCount">15</span> товаров
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="products-container">
+        </div>
+    </div>
+<!--карточки когда нажимаешь -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalProductName"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="" id="modalProductImage" class="img-fluid mb-3 rounded">
+                    <p id="modalProductDescription"></p>
+                    <p><strong>Категория: </strong><span id="modalProductCategory"></span></p>
+                    <p class="fs-5"><strong>Цена: </strong><span id="modalProductPrice"></span> руб.</p>
+                    <a href="form.html" class="btn btn-danger w-100 mt-3">Заказать</a>
+                </div>
+            </div>
+        </div>
+    </div>
+<!--нижняя черная панель -->
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Контакты</h5>
+                    <p class="mb-1">г. Москва</p>
+                    <p class="mb-1">Email: info@elki-igolki.ru</p>
+                    <p>Телефон: +7 (495) 123-45-67</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2025 Ёлки-иголки</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Елочные игрушки из стеклянных трубочек",
+                price: 6900,
+                image: "images/product1.jpg",
+                category: "Винтажные украшения",
+                description: "Редкий набор советских геометрических игрушек из стеклянных трубочек и бус. Производство 60–70-х годов. В комплекте 12 элементов."
+            },
+            {
+                id: 2,
+                name: "Бумажная гирлянда 'Зимние сцены'",
+                price: 1800,
+                image: "images/product2.jpg",
+                category: "Гирлянды и украшения",
+                description: "Оригинальная гирлянда из плотного картона с винтажными иллюстрациями. СССР, 50–60-е годы. Длина 1,5 м."
+            },
+            {
+                id: 3,
+                name: "Фигурки Деда Мороза и Снегурочки",
+                price: 7500,
+                image: "images/product3.jpg",
+                category: "Фигурки",
+                description: "Классические советские настольные фигурки из папье-маше. Высота Деда Мороза — 28 см, Снегурочки — 26 см."
+            },
+            {
+                id: 4,
+                name: "Кошка Муренка на прищепке'",
+                price: 8900,
+                image: "images/product4.jpg",
+                category: "Игрушки",
+                description: "Советская ёлочная игрушка в виде кошки Муренки на прищепке."
+            },
+            {
+                id: 5,
+                name: "Верхушка 'Кремлёвская звезда'",
+                price: 4200,
+                image: "images/product5.jpg",
+                category: "Верхушки",
+                description: "Каркасная верхушка с рубиновым стеклом. 50-е годы."
+            },
+            {
+                id: 6,
+                name: "Часы без пяти минут 12",
+                price: 3650,
+                image: "images/product6.jpg",
+                category: "Игрушки",
+                description: "Винтажная ёлочная игрушка в виде часов с золотистым циферблатом"
+            },
+            {
+                id: 7,
+                name: "Девочка в зеленом платье",
+                price: 2750,
+                image: "images/product7.jpg",
+                category: "Игрушки",
+                description: "Советская ёлочная игрушка в виде девочки в зелёном платье"
+            },
+            {
+                id: 8,
+                name: "Мишка-парашютист",
+                price: 1850,
+                image: "images/product8.jpg",
+                category: "Игрушки",
+                description: "Редкая ёлочная игрушка из СССР в виде медвежонка на парашюте."
+            },
+            {
+                id: 9,
+                name: "Чебурашка",
+                price: 4400,
+                image: "images/product9.jpg",
+                category: "Фигурки",
+                description: "Фарфоровая ёлочная игрушка в виде Чебурашки с ручной росписью"
+            },
+            {
+                id: 10,
+                name: "Шар 'Олимпийский мишка'",
+                price: 3100,
+                image: "images/product10.jpg",
+                category: "Стеклянные шары",
+                description: "Памятный шар к Олимпиаде-80 в Москве."
+            },
+            {
+                id: 11,
+                name: "Гирлянда в стиле советских фонариков",
+                price: 5200,
+                image: "images/product11.jpg",
+                category: "Гирлянды",
+                description: "Гирлянда в стиле советских фонариков с разноцветными лампочками, выполненная из стекла и металла. Идеально подходит для создания праздничной атмосферы."
+            },
+            {
+                id: 12,
+                name: "Шишки снежные",
+                price: 2900,
+                image: "images/product12.jpg",
+                category: "Новогодние украшения",
+                description: "Набор стеклянных елочных украшений в виде шишек с эффектом снега."
+            },
+            {
+                id: 13,
+                name: "Грибочек",
+                price: 1950,
+                image: "images/product13.jpg",
+                category: "Новогодние украшения",
+                description: "Елочная игрушка в виде грибочка из стекла."
+            },
+            {
+                id: 14,
+                name: "Серебристые ветви",
+                price: 2650,
+                image: "images/product14.jpg",
+                category: "Новогодние украшения",
+                description: "Елочная игрушка в виде серебристых веточек, выполненная из фольги."
+            },
+            {
+                id: 15,
+                name: "Елочные бусы стеклянные",
+                price: 7600,
+                image: "images/product15.jpg",
+                category: "Гирлянды",
+                description: "Елочные бусы из стекла с разноцветными элементами."
+            }
+        ];
+
+        let currentSort = 'default';
+        let currentProducts = [...products];
+
+        function renderProducts(productsToRender) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            if (productsToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <h4 class="text-muted">Товары не найдены</h4>
+                    </div>
+                `;
+                return;
+            }
+
+            productsToRender.forEach(product => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-4 col-md-6 mb-4';
+
+                col.innerHTML = `
+                    <div class="card h-100 product-card">
+                        <img src="${product.image}" class="card-img-top" alt="${product.name}" style="height: 250px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="badge bg-danger mb-2">${product.category}</span>
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="card-text">${product.description}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="fs-4 mb-0"><strong>${product.price} руб.</strong></p>
+                                <button class="btn btn-outline-danger" onclick="showProduct(${product.id})">
+                                    Подробнее
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(col);
+            });
+
+            document.getElementById('productCount').textContent = productsToRender.length;
+        }
+
+        function sortByDefault() {
+            currentProducts = [...products];
+            currentSort = 'default';
+            updateActiveButton('sortDefault');
+            renderProducts(currentProducts);
+        }
+
+        function sortByPriceAsc() {
+            currentProducts = [...products].sort((a, b) => a.price - b.price);
+            currentSort = 'priceAsc';
+            updateActiveButton('sortPriceAsc');
+            renderProducts(currentProducts);
+        }
+
+        function sortByPriceDesc() {
+            currentProducts = [...products].sort((a, b) => b.price - a.price);
+            currentSort = 'priceDesc';
+            updateActiveButton('sortPriceDesc');
+            renderProducts(currentProducts);
+        }
+
+        function updateActiveButton(activeId) {
+            document.querySelectorAll('.btn-group .btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(activeId).classList.add('active');
+        }
+
+        function showProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                document.getElementById('modalProductName').textContent = product.name;
+                document.getElementById('modalProductImage').src = product.image;
+                document.getElementById('modalProductDescription').textContent = product.description;
+                document.getElementById('modalProductCategory').textContent = product.category;
+                document.getElementById('modalProductPrice').textContent = product.price;
+
+                const modal = new bootstrap.Modal(document.getElementById('productModal'));
+                modal.show();
+            }
+        }
+
+<!--смотрит куда нажимаю-->
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts(products);
+
+            document.getElementById('sortDefault').addEventListener('click', sortByDefault);
+            document.getElementById('sortPriceAsc').addEventListener('click', sortByPriceAsc);
+            document.getElementById('sortPriceDesc').addEventListener('click', sortByPriceDesc);
+
+            updateActiveButton('sortDefault');
+        });
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ - Мой Сайт</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Ёлки-иголки <img src="images/шапка.png"
+         alt="home icon" style="width: 24px; height: 24px;" /></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Товары</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Контакты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="form.html">Заказать</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <h1>Форма заказа</h1>
+
+        <form id="orderForm" action="https://httpbin.io/post" method="POST">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="customerName" class="form-label">Имя *</label>
+                    <input type="text" class="form-control" id="customerName" name="customer_name" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="customerEmail" class="form-label">Email *</label>
+                    <input type="email" class="form-control" id="customerEmail" name="customer_email" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="productSelect" class="form-label">Выберите товар *</label>
+                <select class="form-select" id="productSelect" name="product_id" required>
+                    <option value="" selected disabled>Выберите товар...</option>
+                    <option value="1">Елочные игрушки из стеклянных трубочек - 6900 руб.</option>
+                    <option value="2">Бумажная гирлянда 'Зимние сцены' - 1800 руб.</option>
+                    <option value="3">Фигурки Деда Мороза и Снегурочки - 7500 руб.</option>
+                    <option value="4">Кошка Муренка на прищепке - 8900 руб.</option>
+                    <option value="5">Верхушка 'Кремлёвская звезда' - 4200 руб.</option>
+                    <option value="6">Часы без пяти минут 12 - 3650 руб.</option>
+                    <option value="7">Девочка в зеленом платье - 2750 руб.</option>
+                    <option value="8">Мишка-парашютист - 1850 руб.</option>
+                    <option value="9">Чебурашка - 4400 руб.</option>
+                    <option value="10">Шар 'Олимпийский мишка' - 3100 руб.</option>
+                    <option value="11">Гирлянда в стиле советских фонариков - 5200 руб.</option>
+                    <option value="12">Шишки снежные - 2900 руб.</option>
+                    <option value="13">Грибочек - 1950 руб.</option>
+                    <option value="14">Серебристые ветви - 2650 руб.</option>
+                    <option value="15">Елочные бусы стеклянные - 7600 руб.</option>
+
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="quantity" class="form-label">Количество *</label>
+                <input type="number" class="form-control" id="quantity"
+                       name="quantity" min="1" max="10" value="1" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Способ доставки *</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="delivery_type"
+                           id="delivery1" value="courier" checked>
+                    <label class="form-check-label" for="delivery1">
+                        Курьерская доставка (+300 руб.)
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="delivery_type"
+                           id="delivery2" value="pickup">
+                    <label class="form-check-label" for="delivery2">
+                        Самовывоз (бесплатно)
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="comments" class="form-label">Комментарий к заказу</label>
+                <textarea class="form-control" id="comments" name="comments"
+                          rows="3" placeholder="Дополнительные пожелания..."></textarea>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="agreement" required>
+                <label class="form-check-label" for="agreement">
+                    Я согласен с условиями обработки персональных данных *
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Отправить заказ</button>
+        </form>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Контакты</h5>
+                    <p class="mb-1">г. Москва</p>
+                    <p class="mb-1">Email: info@mysite.ru</p>
+                    <p>Телефон: +7 (495) 123-45-67</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2025 Мой Сайт. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+</body>
+</html>

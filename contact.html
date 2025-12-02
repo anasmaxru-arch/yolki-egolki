@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Мой Сайт</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Навигация -->
+     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Ёлки-иголки <img src="images/шапка.png"
+         alt="home icon" style="width: 24px; height: 24px;" /></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Товары</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Контакты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="form.html">Заказать</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container mt-5 pt-4">
+        <!-- Заголовок -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold">Свяжитесь с нами</h1>
+            <p class="lead text-muted">Мы всегда рады помочь вам и ответить на ваши вопросы</p>
+        </div>
+
+        <div class="row">
+            <!-- Контактная информация -->
+            <div class="col-lg-6 mb-5">
+                <div class="card contact-card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title mb-4">
+                            Контактная информация
+                        </h3>
+
+                        <div class="mb-4">
+
+                            <h5>Адрес</h5>
+                            <p class="text-muted">
+                                г. Москва
+                            </p>
+                        </div>
+
+                        <div class="mb-4">
+
+                            <h5>Телефон</h5>
+                            <p class="text-muted">
+                                <i class="bi bi-phone me-2"></i>+7 (495) 123-45-67<br>
+
+                            </p>
+                        </div>
+
+                        <div class="mb-4">
+
+                            <h5>Электронная почта</h5>
+                            <p class="text-muted">
+                                <i class="bi bi-envelope me-2"></i>info@mysite.ru<br>
+
+                            </p>
+                        </div>
+
+                        <div class="mb-4">
+
+                            <h5>График работы</h5>
+                            <ul class="list-unstyled business-hours">
+                                <li><strong>Пн-Пт:</strong> 9:00 - 20:00</li>
+                                <li><strong>Сб:</strong> 10:00 - 18:00</li>
+                                <li><strong>Вс:</strong> 10:00 - 16:00</li>
+                                <li><strong>Без перерыва</strong></li>
+                            </ul>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка -->
+            <div class="col-lg-6">
+
+                <div class="card contact-card">
+                    <div class="card-body">
+                        <h3 class="card-title mb-3">
+                           Форма обратной связи
+                        </h3>
+                        <p class="text-muted mb-4">Оставьте ваш отзыв или задайте вопрос. Мы ответим в течение 24 часов.</p>
+
+                        <form id="feedbackForm" action="https://httpbin.io/post" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Тип обращения *</label>
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="request_type"
+                                                   id="requestType1" value="question" checked required>
+                                            <label class="form-check-label" for="requestType1">
+                                                Вопрос
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="request_type"
+                                                   id="requestType2" value="feedback">
+                                            <label class="form-check-label" for="requestType2">
+                                               Отзыв
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="request_type"
+                                                   id="requestType3" value="complaint">
+                                            <label class="form-check-label" for="requestType3">
+                                                Жалоба
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="request_type"
+                                                   id="requestType4" value="suggestion">
+                                            <label class="form-check-label" for="requestType4">
+                                                Предложение
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="userName" class="form-label">Ваше имя *</label>
+                                    <input type="text" class="form-control" id="userName"
+                                           name="user_name" placeholder="Иван Иванов" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="userPhone" class="form-label">Телефон *</label>
+                                    <input type="tel" class="form-control" id="userPhone"
+                                           name="phone" placeholder="+7 (999) 123-45-67" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="userEmail" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="userEmail"
+                                       name="user_email" placeholder="example@mail.ru" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Тема сообщения *</label>
+                                <input type="text" class="form-control" id="subject"
+                                       name="subject" placeholder="О чем вы хотите написать?" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Сообщение *</label>
+                                <textarea class="form-control" id="message" name="message"
+                                          rows="4" placeholder="Опишите вашу ситуацию подробно..."
+                                          required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Предпочтительный способ ответа *</label>
+                                <select class="form-select" name="response_method" required>
+                                    <option value="" selected disabled>Выберите способ...</option>
+                                    <option value="email">Email</option>
+                                    <option value="phone">Телефонный звонок</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                    <option value="telegram">Telegram</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="consent" required>
+                                <label class="form-check-label" for="consent">
+                                    Я согласен на обработку персональных данных *
+                                </label>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="reset" class="btn btn-secondary me-md-2">
+                                    Очистить
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                   Отправить сообщение
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title mb-4">
+                           Часто задаваемые вопросы
+                        </h3>
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#faq1">
+                                        Какой у вас график работы?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show"
+                                     data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Мы работаем с понедельника по пятницу с 9:00 до 20:00,
+                                        в субботу с 10:00 до 18:00, в воскресенье с 10:00 до 16:00.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        Сколько времени занимает ответ на обращение?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse"
+                                     data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Мы стремимся отвечать на все обращения в течение 24 часов
+                                        в рабочие дни. В выходные дни ответ может занять до 48 часов.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        Можно ли забрать заказ самовывозом?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse"
+                                     data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Да, самовывоз доступен по нашему адресу в рабочее время.
+                                        Пожалуйста, заранее позвоните, чтобы мы подготовили ваш заказ.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Контакты</h5>
+                    <p class="mb-1">г. Москва</p>
+                    <p class="mb-1">Email: info@mysite.ru</p>
+                    <p>Телефон: +7 (495) 123-45-67</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2025 Мой Сайт. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+
+</body>
+</html>
